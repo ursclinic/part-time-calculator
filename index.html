@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>兼職諮詢師日抽成計算系統</title>
+<title>兼職諮詢師業績試算系統｜日抽成制｜主管查詢版</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;background:#F5F2EB;color:#2A2620;min-height:100vh}
@@ -52,14 +52,23 @@ tbody tr.hit td:first-child{box-shadow:inset 3px 0 0 #C4A85E}
 footer{text-align:center;font-size:0.68rem;color:#9A9088;letter-spacing:.08em;margin-top:2.5rem}
 .formula-note{font-size:.8rem;line-height:1.9;color:#5A5248;margin-bottom:1rem}.audit-scroll{overflow-x:auto}.audit-scroll table{min-width:500px}.audit-summary{font-size:.82rem;line-height:1.9;margin-top:1rem;padding:1rem;background:#F5F2EB;border-radius:10px;overflow-wrap:anywhere}.audit-empty{color:#9A9088;font-size:.8rem;padding:1rem 0}
 </style>
-</head>
+<style>
+:root{--hero:linear-gradient(125deg,#365B49,#1E3A2E);--hero-ink:#F5FAF3;--hero-muted:#C5D8CA;--role-edge:#8EAD97}
+body{background:#EAF0E9;color:#2D4637}.card,.stat{background:#FCFDF8;border-color:#D3DFD1}.sec::before{background:#9EAD83}.sec span{color:#42654C}.month-row label{color:#49614E}.month-row input{background:#F0F4EC;border-color:#C4D3BE;color:#2D4637}.month-row input:focus{border-color:#4F7357}
+.dc{background:#F0F4EC;border-color:#D7E1D2}.dc.on{border-color:#698B6B;background:#E4EEDE}.dn{color:#74816E}.dc.on .dn{color:#355B3D}.di{color:#2D4637}.di::placeholder{color:#A2B09C}.dr{color:#4E7047}.dk{color:#2D4637}.dc:focus-within{outline:2px solid #6B8A70;outline-offset:2px}.sl{color:#6A7D68}.sv{color:#2D4637}
+.total{background:linear-gradient(125deg,#365B49,#1E3A2E)}.tl{color:#D2E1D4}.tv{color:#F5FAF3}
+thead tr{background:#365B49}thead th{color:#F5FAF3}tbody td{border-color:#D3DFD1;color:#49614E}tbody tr.hit td{background:#E4EEDE;color:#2D4637}tbody tr.hit td:first-child{box-shadow:inset 3px 0 0 #698B6B}.formula-note{color:#49614E}.audit-summary{background:#E8EFE3;color:#2D4637}footer,.audit-empty{color:#6A7D68}
+
+.hd{padding:44px 24px 38px;text-align:center;background:var(--hero)}
+.hd .hd-sub{font-family:inherit;font-size:10px;letter-spacing:3px;color:var(--hero-muted);margin:0 0 14px}
+.hd .hd-title{font-size:30px;line-height:1.5;letter-spacing:2px;font-weight:600;color:var(--hero-ink);margin:0 0 12px}
+.hd .hd-scheme{font-size:16px;letter-spacing:.15em;color:var(--hero-ink);margin:0 0 16px}
+.hd .hd-role{display:inline-block;font-size:12px;letter-spacing:2px;border:1px solid var(--role-edge);border-radius:30px;padding:6px 16px;color:var(--hero-ink);margin:0 0 14px}
+.hd .hd-desc{font-size:13px;line-height:1.8;letter-spacing:.04em;color:var(--hero-muted);margin:0}
+@media(max-width:700px){.hd{padding:32px 18px 28px}.hd .hd-title{font-size:24px;letter-spacing:1px}}
+</style></head>
 <body>
-<div class="hd">
-  <div class="hd-sub">Yours Aesthetic Medical Clinic</div>
-  <div class="hd-title">兼職諮詢師日抽成計算系統</div>
-  <div class="hd-desc">每日業績分別計算抽成，再加總為本月獎金</div>
-  <div class="hd-line"></div>
-</div>
+<header class="hd"><div class="hd-sub">YOURS AESTHETIC MEDICAL CLINIC</div><h1 class="hd-title">兼職諮詢師業績試算系統</h1><p class="hd-scheme">日抽成制</p><p class="hd-role">主管查詢版</p><p class="hd-desc">每日業績分別計算抽成，再加總為本月獎金</p></header>
 
 <div class="page">
   <div class="card">

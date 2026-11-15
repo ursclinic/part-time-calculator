@@ -1,2 +1,2 @@
-主管版更新：替換原 part-time-calculator 儲存庫最外層的 index.html。
-新增每日計算明細與四捨五入後的月加總；公式與級距維持原版。
+將 index.html 替換至 part-time-calculator-admin 儲存庫最外層。
+更新標題與配色，原有公式及功能維持不變。

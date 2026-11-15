@@ -50,13 +50,14 @@ tbody tr:last-child td{border-bottom:none}
 tbody tr.hit td{background:#FDF8EE;color:#2A2620;font-weight:500}
 tbody tr.hit td:first-child{box-shadow:inset 3px 0 0 #C4A85E}
 footer{text-align:center;font-size:0.68rem;color:#9A9088;letter-spacing:.08em;margin-top:2.5rem}
+.formula-note{font-size:.8rem;line-height:1.9;color:#5A5248;margin-bottom:1rem}.audit-scroll{overflow-x:auto}.audit-scroll table{min-width:500px}.audit-summary{font-size:.82rem;line-height:1.9;margin-top:1rem;padding:1rem;background:#F5F2EB;border-radius:10px;overflow-wrap:anywhere}.audit-empty{color:#9A9088;font-size:.8rem;padding:1rem 0}
 </style>
 </head>
 <body>
 <div class="hd">
   <div class="hd-sub">Yours Aesthetic Medical Clinic</div>
   <div class="hd-title">兼職諮詢師日抽成計算系統</div>
-  <div class="hd-desc">每日業績獨立計算，不累計</div>
+  <div class="hd-desc">每日業績分別計算抽成，再加總為本月獎金</div>
   <div class="hd-line"></div>
 </div>
 
@@ -78,6 +79,17 @@ footer{text-align:center;font-size:0.68rem;color:#9A9088;letter-spacing:.08em;ma
   <div class="total">
     <span class="tl">本月日抽成總額</span>
     <span class="tv" id="tc">$0</span>
+  </div>
+
+  <div class="card">
+    <div class="sec"><span>計算過程與數字驗算</span></div>
+    <p class="formula-note">單日獎金＝當日業績 × 當日對應抽成比例（四捨五入至整元）<br>本月日抽成總額＝各日已四捨五入的獎金加總</p>
+    <div class="audit-scroll"><table>
+      <thead><tr><th>日期</th><th>計算過程（業績 × 比例）</th><th>四捨五入後獎金</th></tr></thead>
+      <tbody id="auditRows"></tbody>
+    </table></div>
+    <p id="auditEmpty" class="audit-empty">輸入每日業績後，即可查看計算明細。</p>
+    <div id="auditSummary" class="audit-summary" hidden></div>
   </div>
 
   <div class="card">
@@ -152,6 +164,26 @@ function calc(){
   document.getElementById('ts').textContent='$'+ts.toLocaleString();
   document.getElementById('tc').textContent='$'+tc.toLocaleString();
   document.getElementById('cd').textContent=cd+' 天';
+  renderAudit(ins,tc);
+}
+function renderAudit(ins,total){
+  const rows=document.getElementById('auditRows');
+  const summary=document.getElementById('auditSummary');
+  rows.replaceChildren();
+  const amounts=[];
+  const fmt=n=>n.toLocaleString('zh-TW',{maximumFractionDigits:8});
+  ins.forEach((inp,index)=>{
+    if(inp.value==='')return;
+    const sales=Number(inp.value),rate=getRate(sales),raw=sales*rate,rounded=Math.round(raw);
+    amounts.push(rounded);
+    const row=document.createElement('tr');
+    const cells=[`${index+1}日`,`${fmt(sales)} × ${(rate*100).toFixed(2)}% ＝ ${fmt(raw)}`,`$${fmt(rounded)}`];
+    cells.forEach(text=>{const cell=document.createElement('td');cell.textContent=text;row.appendChild(cell)});
+    rows.appendChild(row);
+  });
+  document.getElementById('auditEmpty').hidden=amounts.length>0;
+  summary.hidden=amounts.length===0;
+  summary.textContent=amounts.length ? `本月獎金加總：${amounts.map(fmt).join(' ＋ ')} ＝ $${fmt(total)}` : '';
 }
 document.getElementById('mp').addEventListener('input',render);
 initMonth();render();
